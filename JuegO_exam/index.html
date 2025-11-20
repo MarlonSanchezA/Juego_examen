@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Juego de Preguntas</title>
+
+    <style>
+        /* Estilos simples para botones */
+        button {
+            background-color: #7da9ff; /* azul clarito */
+            color: black;
+            padding: 8px 12px;
+            border: none;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        #countdown {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+
+<body onload="iniciarCuenta()">
+
+    <h2>Juego de Preguntas</h2>
+
+    <div id="countdown">30</div>
+
+    <form id="quizForm">
+
+        <label>1. ¿Cuál es la capital de España?</label><br>
+        <input type="text" id="p1"><br><br>
+
+        <label>2. ¿Cuántos continentes existen?</label><br>
+        <input type="text" id="p2"><br><br>
+
+        <label>3. ¿Cuál es el océano más grande?</label><br>
+        <input type="text" id="p3"><br><br>
+
+        <label>4. ¿Cuánto es 5 x 5?</label><br>
+        <input type="text" id="p4"><br><br>
+
+        <label>5. ¿Cuál es el idioma oficial de Brasil?</label><br>
+        <input type="text" id="p5"><br><br>
+
+        <button type="button" onclick="finalizar()">Finalizar</button>
+        <button type="button" onclick="location.reload()">Volver a intentar</button>
+
+    </form>
+
+    <script>
+        let tiempo = 30;
+        let intervalo;
+        let finalizado = false;
+
+        function iniciarCuenta() {
+            intervalo = setInterval(function () {
+                tiempo--;
+                document.getElementById("countdown").innerText = tiempo;
+
+                if (tiempo <= 0) {
+                    clearInterval(intervalo);
+                    if (!finalizado) {
+                        gameOver();
+                    }
+                }
+            }, 1000);
+        }
+
+        function finalizar() {
+            finalizado = true;
+            clearInterval(intervalo);
+
+            let r1 = document.getElementById("p1").value;
+            let r2 = document.getElementById("p2").value;
+            let r3 = document.getElementById("p3").value;
+            let r4 = document.getElementById("p4").value;
+            let r5 = document.getElementById("p5").value;
+
+            let fecha = new Date().toLocaleString();
+
+            alert(
+                "Tus respuestas:\n\n" +
+                "1: " + r1 + "\n" +
+                "2: " + r2 + "\n" +
+                "3: " + r3 + "\n" +
+                "4: " + r4 + "\n" +
+                "5: " + r5 + "\n\n" +
+                "Fecha: " + fecha
+            );
+        }
+
+        function gameOver() {
+            alert("Game Over - Se acabó el tiempo");
+            
+            // Pequeño sonido simple generado con Web Audio (obligatorio por el ejercicio)
+            let ctx = new (window.AudioContext || window.webkitAudioContext)();
+            let osc = ctx.createOscillator();
+            osc.frequency.value = 300;
+            osc.connect(ctx.destination);
+            osc.start();
+            osc.stop(ctx.currentTime + 0.4);
+        }
+    </script>
+
+</body>
+</html>
